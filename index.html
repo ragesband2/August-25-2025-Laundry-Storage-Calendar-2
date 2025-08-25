@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Storage Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .strategy {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .flag {
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            width: 200px;
+        }
+        
+        .red-flag {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+        }
+        
+        .orange-flag {
+            background-color: #fff3e0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .green-flag {
+            background-color: #e8f5e8;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .calendar-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 20px;
+        }
+        
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background-color: #f0f0f0;
+        }
+        
+        .day {
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .day:hover {
+            transform: scale(1.05);
+        }
+        
+        .week-1 { background-color: #ffebee; }
+        .week-2 { background-color: #fff3e0; }
+        .week-3 { background-color: #e8f5e8; }
+        
+        .special-note {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .summary {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Laundry Storage Calendar</h1>
+        <p>Click on any text to hear AI voice explanations</p>
+    </div>
+    
+    <div class="strategy">
+        <div class="flag red-flag">
+            <h3>Red Flag (Week 1)</h3>
+            <p>Dirty clothes left in dorm room</p>
+        </div>
+        <div class="flag orange-flag">
+            <h3>Orange Flag (Week 2)</h3>
+            <p>Laundry basket brought home for washing</p>
+        </div>
+        <div class="flag green-flag">
+            <h3>Green Flag (Week 3)</h3>
+            <p>Clean clothes returned and stored in dorm</p>
+        </div>
+    </div>
+    
+    <div class="calendar-container">
+        <div class="calendar-grid">
+            <div class="day-header">Sun</div>
+            <div class="day-header">Mon</div>
+            <div class="day-header">Tue</div>
+            <div class="day-header">Wed</div>
+            <div class="day-header">Thu</div>
+            <div class="day-header">Fri</div>
+            <div class="day-header">Sat</div>
+            
+            <!-- Week 1 (Days 1-7) - Red Flag -->
+            <div class="day week-1" data-text="Day 1: Leave dirty clothes in dorm">1<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 2: Leave dirty clothes in dorm">2<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 3: Leave dirty clothes in dorm">3<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 4: Leave dirty clothes in dorm">4<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 5: Leave dirty clothes in dorm">5<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 6: Leave dirty clothes in dorm">6<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 7: Leave dirty clothes in dorm">7<span class="special-note">Red Flag</span></div>
+            
+            <!-- Week 2 (Days 8-14) - Orange Flag (Sunday only) -->
+            <div class="day week-2" data-text="Day 8: Bring laundry basket home for washing">8<span class="special-note">Orange Flag</span></div>
+            <div class="day week-1" data-text="Day 9: Leave dirty clothes in dorm">9<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 10: Leave dirty clothes in dorm">10<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 11: Leave dirty clothes in dorm">11<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 12: Leave dirty clothes in dorm">12<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 13: Leave dirty clothes in dorm">13<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 14: Leave dirty clothes in dorm">14<span class="special-note">Red Flag</span></div>
+            
+            <!-- Week 3 (Days 15-21) - Green Flag (Wednesday only) -->
+            <div class="day week-1" data-text="Day 15: Leave dirty clothes in dorm">15<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 16: Leave dirty clothes in dorm">16<span class="special-note">Red Flag</span></div>
+            <div class="day week-3" data-text="Day 17: Return clean clothes to dorm">17<span class="special-note">Green Flag</span></div>
+            <div class="day week-1" data-text="Day 18: Leave dirty clothes in dorm">18<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 19: Leave dirty clothes in dorm">19<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 20: Leave dirty clothes in dorm">20<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 21: Leave dirty clothes in dorm">21<span class="special-note">Red Flag</span></div>
+            
+            <!-- Week 4 (Days 22-28) - Repeating Cycle -->
+            <div class="day week-2" data-text="Day 22: Bring laundry basket home for washing">22<span class="special-note">Orange Flag</span></div>
+            <div class="day week-1" data-text="Day 23: Leave dirty clothes in dorm">23<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 24: Leave dirty clothes in dorm">24<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 25: Leave dirty clothes in dorm">25<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 26: Leave dirty clothes in dorm">26<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 27: Leave dirty clothes in dorm">27<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 28: Leave dirty clothes in dorm">28<span class="special-note">Red Flag</span></div>
+            
+            <!-- Week 5 (Days 29-31) - Continuing Cycle -->
+            <div class="day week-2" data-text="Day 29: Bring laundry basket home for washing">29<span class="special-note">Orange Flag</span></div>
+            <div class="day week-1" data-text="Day 30: Leave dirty clothes in dorm">30<span class="special-note">Red Flag</span></div>
+            <div class="day week-1" data-text="Day 31: Leave dirty clothes in dorm">31<span class="special-note">Red Flag</span></div>
+        </div>
+    </div>
+    
+    <div class="summary">
+        <h2>Summary</h2>
+        <p><strong>Red Flag Week:</strong> All days - Leave dirty clothes in dorm</p>
+        <p><strong>Orange Flag Week:</strong> Sundays only - Bring laundry basket home for washing</p>
+        <p><strong>Green Flag Week:</strong> Wednesdays only - Return clean clothes to dorm</p>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        
+        // Function to speak text
+        function speakText(text) {
+            if (synth && text) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                synth.speak(utterance);
+            }
+        }
+        
+        // Add click event listeners to all clickable elements
+        document.querySelectorAll('.day, .flag, .summary p, h1, h2, h3, p').forEach(element => {
+            element.addEventListener('click', () => {
+                const textToSpeak = element.getAttribute('data-text') || element.textContent.trim();
+                speakText(textToSpeak);
+            });
+        });
+        
+        // Add hover effects for better UX
+        document.querySelectorAll('.day').forEach(day => {
+            day.addEventListener('mouseenter', () => {
+                day.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+            });
+            day.addEventListener('mouseleave', () => {
+                day.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
